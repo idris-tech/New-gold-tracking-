@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your gold shipment with our high-security real-time tracking system.">
+    <title>Track Shipment | GLV Logistics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <style>
+        .tracking-hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            overflow: hidden;
+            display: flex;
+            padding: 5px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            color: #fff;
+            outline: none;
+        }
+        .search-box button {
+            background: var(--gold-primary);
+            color: #000;
+            border: none;
+            padding: 0 2.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .search-box button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        #tracking-result {
+            margin-top: 60px;
+            display: none;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .status-transit { background: #0088ff; color: #fff; }
+        .status-held { background: #ffaa00; color: #000; }
+        .status-delivered { background: #00cc66; color: #fff; }
+        .status-processing { background: #999; color: #fff; }
+
+        .tracking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .data-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .data-item h5 {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .data-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .admin-message {
+            background: var(--gold-soft);
+            border-left: 4px solid var(--gold-primary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 3rem;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--gold-primary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            border: 3px solid var(--bg-card);
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-content h5 {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .timeline-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .error-card {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid #dc3545;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 600px;
+            margin: 60px auto 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo outfit">GLV LOGISTICS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html" class="active">Track Parcel</a></li>
+            <li><a href="vault.html">Vault Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-primary">Portal Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="tracking-hero">
+            <h1 class="outfit hero-title mb-2">Track Your <span class="gold-text">Shipment</span></h1>
+            <p class="text-gray mb-4">Enter your unique GLV tracking ID below for real-time gold logistics status.</p>
+            <div class="search-box">
+                <input type="text" id="tracking-id-input" placeholder="e.g. GL-7829-XQY">
+                <button id="track-btn">Track Now</button>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-card">
+            <h3 class="mb-2">Invalid Tracking ID</h3>
+            <p>We couldn't find a parcel matching that ID. Please check the ID and try again, or contact our high-security support team.</p>
+        </div>
+
+        <div id="tracking-result">
+            <div class="result-card glass-card">
+                <div id="status-badge-container"></div>
+                <h2 id="res-tracking-id" class="outfit mb-4" style="font-size: 2rem;"></h2>
+
+                <div class="admin-message">
+                    <h5 class="outfit mb-1" style="color: var(--gold-primary); text-transform: uppercase; font-size: 0.8rem;">Official Notice</h5>
+                    <p id="res-admin-message" style="font-size: 1rem; color: #fff;"></p>
+                </div>
+
+                <div class="tracking-grid">
+                    <div class="data-item">
+                        <h5>Sender</h5>
+                        <p id="res-sender"></p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div class="data-item">
+                        <h5>Receiver</h5>
+                        <p id="res-receiver"></p>
+                    </div>
+                    <div class="data-item">
+                        <h5>Shipping Address</h5>
+                        <p id="res-address" style="color: var(--gold-primary);"></p>
+                    </div>
+                </div>
+
+                <div class="data-item" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; margin-bottom: 3rem;">
+                    <div>
+                        <h5>Destination</h5>
+                        <p id="res-destination"></p>
+                    </div>
+                    <div>
+                        <h5>Status</h5>
+                        <p id="res-status-text" class="gold-text"></p>
+                    </div>
+                    <div>
+                        <h5>Weight</h5>
+                        <p id="res-weight"></p>
+                    </div>
+                </div>
+
+                <h3 class="outfit mb-4 gold-text">Tracking History</h3>
+                <div class="timeline" id="tracking-timeline">
+                    <!-- Timeline items will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 100px;">
+        <div class="footer-bottom">
+            &copy; 2026 GLV Logistics. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/tracking.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

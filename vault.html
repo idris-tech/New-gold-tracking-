@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Services | GLV Logistics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .service-feature {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 80px;
+        }
+        .service-feature:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .feature-img {
+            flex: 1;
+            height: 400px;
+            background: var(--bg-accent);
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+            background-size: cover;
+            background-position: center;
+        }
+        .feature-info {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo outfit">GLV LOGISTICS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="track.html">Track Parcel</a></li>
+            <li><a href="vault.html" class="active">Vault Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-primary">Portal Login</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1565373676939-9508bc59e944?auto=format&fit=crop&q=80&w=800');">
+        <div class="container hero-content text-center" style="max-width: 900px; margin: 0 auto;">
+            <h1 class="outfit">The World's Most <span class="gold-text">Secure</span> Vaults</h1>
+            <p>GLV provides private, secure, and fully-allocated bullion storage in Class-3 vaults across Zurich, London, and Singapore.</p>
+            <a href="login.html" class="btn btn-primary">Enter Your Private Vault</a>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="section-title">
+            <h2 class="outfit">Our Vault Facilities</h2>
+            <p>Engineered for maximum security and peace of mind.</p>
+        </div>
+
+        <div class="service-feature">
+            <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1541356665065-22676f35dd40?auto=format&fit=crop&q=80&w=600');"></div>
+            <div class="feature-info">
+                <h3 class="outfit gold-text mb-2" style="font-size: 2rem;">Class-3 High Security</h3>
+                <p class="text-gray mb-4">Our Swiss and Singaporean facilities meet the highest international security standards (Class-3), featuring dual-authentication biometric access and seismic vibration sensors.</p>
+                <ul class="text-gray" style="padding-left: 20px;">
+                    <li class="mb-2">24/7 Armed Security Personnel</li>
+                    <li class="mb-2">Biometric Fingerprint & Retina Scan</li>
+                    <li class="mb-2">Independent Power & Communication Grid</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-feature">
+            <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&q=80&w=600');"></div>
+            <div class="feature-info">
+                <h3 class="outfit gold-text mb-2" style="font-size: 2rem;">Allocated & Segregated</h3>
+                <p class="text-gray mb-4">With GLV, your gold is never pooled. Every ingot and coin is uniquely identified, tagged, and physically segregated in its own container within our high-security vault environment.</p>
+                <div class="glass-card" style="padding: 1rem; border-color: var(--gold-primary);">
+                    <p style="font-size: 0.9rem; font-style: italic;">"Total transparency is our standard. You are the legal title holder of every specific bar in your vault."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            &copy; 2026 GLV Logistics. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | GLV Secure Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo outfit">GLV LOGISTICS</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="track.html">Track Shipment</a></li>
+            <li><a href="vault.html">Vault Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <span class="gold-text" style="font-weight: 600; margin-right: 1.5rem;">John J. Sterling (Client)</span>
+            <a href="index.html" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 class="outfit hero-title mb-2">Welcome Back, <span class="gold-text">Sterling</span></h1>
+                <p class="text-gray">GLV Account: <span id="header-vault-id">VAULT-X7718</span> | Member since <span id="header-member-year">2022</span></p>
+            </div>
+            <div style="text-align: right;">
+                <p class="text-gray" style="font-size: 0.8rem;">Current Bullion Price: <span class="gold-text">$68,432 / kg</span></p>
+                <p class="text-gray" style="font-size: 0.8rem;">Security Status: <span class="status-badge status-delivered" style="padding: 2px 8px; margin-bottom: 0;">Verified</span></p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-grid">
+            <div class="dashboard-card asset-card">
+                <div class="card-icon outfit">Gold Holdings</div>
+                <div class="card-title">Total Allocated Gold</div>
+                <div class="card-value gold-text">45.0 kg</div>
+                <div class="card-detail">Est. Market Value: <span style="color: #fff;">$3,079,440</span> (Calculated at current live spot price)</div>
+                <div class="holdings-visual">
+                    <div class="holdings-fill" style="width: 85%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #555;">
+                    <span>Allocated Bullions: 42.5 kg</span>
+                    <span>Coins & Numismatics: 2.5 kg</span>
+                </div>
+            </div>
+
+            <div class="notification-sidebar">
+                <h3 class="outfit mb-4" style="font-size: 1.2rem;">Official Notices</h3>
+                <div class="notification-item">
+                    <h5>Vault Audit</h5>
+                    <p>Quarterly security audit completed on March 1st. Integrity verified.</p>
+                    <div class="notice-time">Mar 01, 2026</div>
+                </div>
+                <div class="notification-item">
+                    <h5>Deposit Confirmed</h5>
+                    <p>Incoming shipment of 25 kg Fine Gold Ingots successfully reached our Swiss Vault.</p>
+                    <div class="notice-time">Feb 10, 2026</div>
+                </div>
+                <div class="notification-item" style="border-bottom: none;">
+                    <h5>Service Update</h5>
+                    <p>New express logistics routes between Zurich and Hong Kong now active.</p>
+                    <div class="notice-time">Jan 20, 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Support Messaging Section -->
+            <div class="dashboard-card" style="margin-top: 2rem; grid-column: span 2;">
+                <h3 class="outfit mb-4">Secure Support & Inquiries</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h5 class="gold-text outfit mb-2">Message History</h5>
+                        <div id="user-msg-history" style="max-height: 250px; overflow-y: auto; padding-right: 10px;">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="gold-text outfit mb-2">Send New Message</h5>
+                        <form id="support-msg-form">
+                            <input type="text" id="msg-subject" placeholder="Subject" class="form-input mb-2" required>
+                            <textarea id="msg-body" rows="4" placeholder="How can we assist you?" class="form-input mb-2" required></textarea>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Securely</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vault Location (Adjusted) -->
+            <div class="dashboard-card" style="margin-top: 2rem; display: flex; flex-direction: column; justify-content: center;">
+                <div class="text-center">
+                    <div class="card-icon">🏛️</div>
+                    <h4 class="outfit mb-2">Vault Location</h4>
+                    <p class="text-gray">Secured Vault Region: <span style="color: #fff;">ZURICH-ALPHA</span></p>
+                    <p class="text-gray" style="font-size: 0.8rem; margin-top: 1rem;">Vault Status: <span class="gold-text">ACTIVE</span></p>
+                    <a href="#vault-history" class="btn btn-secondary btn-sm" style="margin-top: 1.5rem; width: 100%;">Vault History</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vault Transaction History -->
+        <div id="vault-history" class="dashboard-card" style="margin-top: 2rem;">
+            <h3 class="outfit mb-4">Vault Transaction History</h3>
+            <div id="vault-history-body">
+                <p class="text-gray" style="font-size:0.9rem;">Loading records...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Styles for inputs -->
+    <style>
+        .form-input {
+            width: 100%;
+            background: var(--bg-accent);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem;
+            border-radius: 6px;
+            color: #fff;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--gold-primary); }
+    </style>
+
+    <!-- Footer -->
+    <footer style="margin-top: 100px;">
+        <div class="footer-bottom">
+            &copy; 2026 GLV Logistics. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/chat.js"></script>
+    <script>
+        // Check for updates if admin edited data in this session
+        document.addEventListener('DOMContentLoaded', () => {
+            const sessionData = sessionStorage.getItem('currentClient');
+            const currentUser = sessionData ? JSON.parse(sessionData) : {
+                clientName: "John J. Sterling",
+                vaultId: "VAULT-X7718"
+            };
+
+            // Update Header Name
+            const userTitle = document.querySelector('.hero-title');
+            if (userTitle && currentUser.clientName) {
+                userTitle.innerHTML = `Welcome back, <span class="gold-text">${currentUser.clientName}</span>`;
+            }
+
+            // Update Vault ID and Member Year in header
+            const headerVaultId = document.getElementById('header-vault-id');
+            if (headerVaultId) headerVaultId.textContent = currentUser.vaultId || 'N/A';
+
+            const headerMemberYear = document.getElementById('header-member-year');
+            if (headerMemberYear) headerMemberYear.textContent = currentUser.joinYear || new Date().getFullYear();
+
+            // Update navbar name
+            const navName = document.querySelector('.nav-actions .gold-text');
+            if (navName) navName.textContent = `${currentUser.clientName} (Client)`;
+
+            const vault = window.goldData.vaultAccounts.find(v => v.accountId === currentUser.vaultId);
+            if (vault) {
+                document.querySelector('.card-value').textContent = vault.weight;
+                document.querySelector('.card-detail span').textContent = vault.estimatedValue;
+                
+                // Update specific notice
+                const noticeItem = document.querySelector('.notification-item p');
+                if (noticeItem) noticeItem.textContent = vault.adminNotices;
+            }
+            
+            // Update active shipment if changed (find by receiver name)
+            const parcel = window.goldData.parcels.find(p => p.receiver === currentUser.clientName);
+            if (parcel) {
+                const sBadge = document.querySelector('.status-badge.status-transit');
+                if (sBadge) {
+                   sBadge.textContent = parcel.status;
+                   sBadge.className = `status-badge ${getStatusBadgeClass(parcel.status)}`;
+                }
+                const locBox = document.querySelectorAll('.shipment-row div div')[1];
+                if (locBox) locBox.innerHTML = `<span class="text-gray">Current Location:</span> ${parcel.currentLocation}`;
+            }
+
+            // Message Handling
+            renderMessageHistory(currentUser.clientName);
+
+            // Vault Transaction History
+            renderVaultHistory(currentUser.vaultId);
+            const form = document.getElementById('support-msg-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = document.getElementById('msg-subject').value;
+                const body = document.getElementById('msg-body').value;
+
+                const newMessage = {
+                    id: Date.now(),
+                    sender: "John J. Sterling",
+                    subject: subject,
+                    body: body,
+                    status: "Unread",
+                    date: new Date().toISOString().slice(0, 16).replace('T', ' ')
+                };
+
+                window.goldData.supportMessages.push(newMessage);
+                window.saveGoldData();
+                
+                form.reset();
+                renderMessageHistory();
+                alert("Message sent to our secure support team.");
+            });
+        });
+
+        function renderMessageHistory(clientName) {
+            const container = document.getElementById('user-msg-history');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            // Show only messages from this sender
+            const myMessages = window.goldData.supportMessages.filter(m => m.sender === clientName);
+            
+            if (myMessages.length === 0) {
+                container.innerHTML = '<p class="text-gray" style="font-size: 0.9rem;">No message history recorded.</p>';
+                return;
+            }
+
+            myMessages.reverse().forEach(info => {
+                const div = document.createElement('div');
+                div.style.background = 'rgba(255,255,255,0.05)';
+                div.style.padding = '1rem';
+                div.style.borderRadius = '6px';
+                div.style.marginBottom = '1rem';
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                        <span class="gold-text" style="font-size: 0.85rem; font-weight: 600;">${info.subject}</span>
+                        <span class="text-gray" style="font-size: 0.75rem;">${info.date}</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #ddd; margin-bottom: 0.5rem;">${info.body}</p>
+                    ${info.reply ? `
+                        <div style="background: rgba(212, 175, 55, 0.1); border-left: 2px solid var(--gold-primary); padding: 0.8rem; margin-top: 0.8rem; border-radius: 4px;">
+                            <span class="gold-text" style="font-size: 0.75rem; font-weight: bold; text-transform: uppercase;">Official Response:</span>
+                            <p style="font-size: 0.85rem; color: #fff; margin-top: 0.3rem;">${info.reply}</p>
+                        </div>
+                    ` : `
+                        <span class="badge ${info.status === 'Unread' ? 'status-transit' : 'status-delivered'}" style="font-size: 10px; padding: 2px 6px;">${info.status}</span>
+                    `}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'In Transit': return 'status-transit';
+                case 'Held': return 'status-held';
+                case 'Delivered': return 'status-delivered';
+                case 'Paused': return 'status-held';
+                default: return 'status-processing';
+            }
+        }
+
+        function renderVaultHistory(vaultId) {
+            const container = document.getElementById('vault-history-body');
+            if (!container) return;
+
+            const vault = window.goldData.vaultAccounts.find(v => v.accountId === vaultId);
+            if (!vault) {
+                container.innerHTML = '<p class="text-gray">No vault account linked.</p>';
+                return;
+            }
+
+            const allTx = [
+                ...(vault.deposits || []).map(d => ({ ...d, type: 'Deposit' })),
+                ...(vault.withdrawals || []).map(w => ({ ...w, type: 'Withdrawal' }))
+            ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (allTx.length === 0) {
+                container.innerHTML = '<p class="text-gray" style="font-size:0.9rem;">No transactions recorded yet.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table style="width:100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                            <th style="padding: 0.8rem 0; color: var(--gold-primary);">Date</th>
+                            <th style="padding: 0.8rem 0; color: var(--gold-primary);">Type</th>
+                            <th style="padding: 0.8rem 0; color: var(--gold-primary);">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${allTx.map(tx => `
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 0.8rem 0; color: #ccc;">${tx.date}</td>
+                                <td style="padding: 0.8rem 0;">
+                                    <span style="padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700;
+                                        background: ${tx.type === 'Deposit' ? 'rgba(0,200,100,0.15)' : 'rgba(255,100,100,0.15)'};
+                                        color: ${tx.type === 'Deposit' ? '#00cc66' : '#ff6666'};">
+                                        ${tx.type}
+                                    </span>
+                                </td>
+                                <td style="padding: 0.8rem 0; color: #fff; font-weight: 600;">${tx.amount}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        }
+    </script>
+</body>
+</html>
